@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Agregar Nuevo Producto</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.nombre.label }}<br>
+        {{ form.nombre(size=32) }}<br>
+        {% for error in form.nombre.errors %}
+            <span style="color: hsla(212, 72%, 33%, 0.945);">[{{ error }}]</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.descripcion.label }}<br>
+        {{ form.descripcion(rows=4, cols=50) }}<br>
+        {% for error in form.descripcion.errors %}
+            <span style="color:hsla(212, 72%, 33%, 0.945);">[{{ error }}]</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.precio.label }}<br>
+        {{ form.precio() }}<br>
+        {% for error in form.precio.errors %}
+            <span style="color: rgb(236, 236, 236);">[{{ error }}]</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.stock.label }}<br>
+        {{ form.stock() }}<br>
+        {% for error in form.stock.errors %}
+            <span style="color: rgb(241, 233, 233);">[{{ error }}]</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.submit() }}
+    </div>
+</form>
+{% endblock %}
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Crear Nuevo Pedido</h1>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.producto_id.label }}<br>
+        {{ form.producto_id() }}<br>
+        {% for error in form.producto_id.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.cantidad.label }}<br>
+        {{ form.cantidad() }}<br>
+        {% for error in form.cantidad.errors %}
+            <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+    </div>
+    <div>
+        {{ form.submit() }}
+    </div>
+</form>
+{% endblock %}
+
